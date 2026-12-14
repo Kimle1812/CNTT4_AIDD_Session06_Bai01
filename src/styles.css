@@ -1,2 +1,80 @@
-body { font-family: system-ui, sans-serif; margin: 24px; }
-label { display: block; margin-bottom: 8px; }
+:root {
+  font-family: system-ui, sans-serif;
+  color: #10233f;
+  background: #f6f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.site-header {
+  min-height: 68px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  background: #fff;
+  border-bottom: 1px solid #dfe5ed;
+}
+
+.brand { color: #b3121b; font-size: 19px; font-weight: 700; text-decoration: none; }
+.site-header nav { display: flex; align-items: center; gap: 32px; height: 68px; }
+.site-header nav button {
+  height: 100%;
+  padding: 0;
+  color: #10233f;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+.site-header nav button.active { color: #b3121b; border-bottom-color: #b3121b; }
+.page-content { max-width: 1180px; margin: 0 auto; padding: 34px 40px 64px; }
+h1 { margin: 0 0 20px; font-size: 30px; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+p { margin: 8px 0; }
+.date-filter { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+input, select {
+  min-height: 42px;
+  padding: 8px 12px;
+  color: #10233f;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card {
+  padding: 22px 20px 20px;
+  background: #fff;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+}
+.availability { min-height: 24px; }
+.primary-button, .secondary-button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.primary-button { color: #fff; background: #b3121b; border: 1px solid #b3121b; }
+.primary-button:hover { background: #8d0e15; }
+.secondary-button { color: #b3121b; background: #fff; border: 1px solid #b3121b; }
+.booking-form { display: grid; gap: 14px; max-width: 440px; }
+.booking-form label { display: grid; gap: 6px; }
+.notice { margin-top: 12px; }
+.notice.success { color: #17653a; }
+.notice.error { color: #a20f19; }
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 14px; }
+.status-badge.booked { color: #17653a; background: #dcfce7; }
+.status-badge.cancelled { color: #475569; background: #e2e8f0; }
+
+@media (max-width: 760px) {
+  .site-header { padding: 0 18px; gap: 20px; flex-wrap: wrap; }
+  .site-header nav { gap: 18px; }
+  .page-content { padding: 28px 18px 48px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
